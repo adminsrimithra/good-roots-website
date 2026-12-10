@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Good Roots by MNK</title>
+<meta name="claude:search" content="A luxury website for Good Roots by MNK, a groceries brand of grains, oils, spices, pulses and sweeteners. A 3D still life of classic packs on a marble pedestal, a deep green pouch with gold foil, a glass oil bottle with a gold capsule and a gold-lidded honey jar, turns gently among drifting leaves and grains. Deep forest green and ivory with gold detail and classic serif lettering. A packing room shows grains pouring into a pouch and oil filling a glass bottle, each then sealed and labelled on a conveyor. Sections cover the story, the collection, the soil-to-shelf process and contact.">
+<link rel="icon" href="logo-sm.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a heritage grocer's house, hushed, luxurious and classic
+   IDEA   an embossed seal on a fine paper label: gold rim, green ground, roots below the soil line
+   PICTURE a 3D gold medallion carrying the logo, turning among drifting leaves and golden grains
+   COLOUR forest green #0f2a1c ground, ivory #f3ede0 paper, gold #c8a45a; leaf green #6f9a3c for growth
+   TYPE   Cormorant Garamond display + Jost text
+   LAYOUT laptop: medallion fills the right of the first screen, name in the lower left; phone: medallion, then name */
+:root{--g:#0f2a1c;--g2:#163a26;--iv:#f3ede0;--iv2:#e9e0cc;--gold:#c8a45a;--gold2:#e7cd8f;--leaf:#6f9a3c;--ink:#1b2a20;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--g);color:var(--iv);font:300 17px/1.65 Jost,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+p{margin:0}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,header,footer{position:relative;z-index:1}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(64px,9vw,128px);padding-inline:max(5vw,16px)}
+/* veil */
+#veil{position:fixed;inset:0;z-index:50;background:var(--g);display:grid;place-items:center;transition:opacity 1.2s ease,visibility 1.2s}
+#veil.off{opacity:0;visibility:hidden}
+#veil img{width:96px;border-radius:50%;opacity:.95}
+#veil .bar{width:160px;height:1px;background:rgba(200,164,90,.25);margin:22px auto 0;overflow:hidden}
+#veil .bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+/* nav */
+header{position:fixed;top:0;left:0;right:0;z-index:20;padding:14px max(5vw,16px);display:flex;align-items:center;gap:24px;transition:background .5s,box-shadow .5s}
+header.solid{background:rgba(12,34,22,.86);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(200,164,90,.25)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 1px var(--gold)}
+.brand span{font:500 22px/1 "Cormorant Garamond",serif;color:var(--iv)}
+nav{margin-left:auto;display:flex;gap:clamp(14px,2.4vw,34px);flex-wrap:wrap}
+nav a{text-decoration:none;font-size:15px;color:var(--iv2);padding:10px 0;position:relative}
+nav a::after{content:"";position:absolute;left:0;right:100%;bottom:6px;height:1px;background:var(--gold);transition:right .35s}
+nav a:hover::after,nav a:focus-visible::after{right:0}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 28px;border:1px solid var(--gold);color:var(--gold2);text-decoration:none;font:400 15px/1 Jost,sans-serif;background:transparent;cursor:pointer;transition:background .35s,color .35s}
+.btn:hover,.btn:focus-visible{background:var(--gold);color:var(--g)}
+.btn.solid{background:var(--gold);color:var(--g)}
+.btn.solid:hover{background:var(--gold2)}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;padding:120px max(5vw,16px) clamp(48px,8vh,96px)}
+.hero .copy{max-width:560px}
+.hero h1{font-size:clamp(56px,8.4vw,120px);font-weight:400;color:var(--iv)}
+.hero h1 em{display:block;font-size:.36em;font-style:italic;color:var(--gold2);margin-top:14px;letter-spacing:0}
+.hero p{margin:26px 0 34px;font-size:18px;color:var(--iv2);max-width:46ch}
+.hero .acts{display:flex;gap:14px;flex-wrap:wrap}
+.scrollcue{position:absolute;left:50%;bottom:22px;width:1px;height:48px;background:linear-gradient(var(--gold),transparent);animation:cue 2.4s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+/* story */
+.story{background:linear-gradient(rgba(15,42,28,0),rgba(15,42,28,.7) 30%)}
+.story .intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:center}
+.story h2{font-size:clamp(38px,4.6vw,60px);font-weight:400}
+.story h2 i{color:var(--gold2)}
+.story .txt p+p{margin-top:18px}
+.story .txt{color:var(--iv2)}
+.rule{display:flex;align-items:center;gap:14px;margin:28px 0;color:var(--gold)}
+.rule::before,.rule::after{content:"";height:1px;flex:1;background:currentColor;opacity:.5}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:clamp(48px,6vw,80px);background:rgba(200,164,90,.3);border:1px solid rgba(200,164,90,.3)}
+.pillars div{background:rgba(15,42,28,.88);padding:30px 26px}
+.pillars h3{font-size:28px;color:var(--gold2);margin-bottom:10px}
+.pillars p{font-size:16px;color:var(--iv2)}
+.pillars svg{width:40px;height:40px;margin-bottom:16px;stroke:var(--gold);fill:none;stroke-width:1.2}
+/* collection */
+.coll{background:var(--iv);color:var(--ink)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,64px)}
+.head h2{font-size:clamp(40px,5vw,64px);font-weight:400;color:var(--g)}
+.head p{max-width:42ch;color:#4b5a4f}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+.filters button{min-height:44px;padding:0 20px;border:1px solid #c9bc9c;background:transparent;font:400 15px Jost,sans-serif;color:var(--ink);cursor:pointer;transition:.3s}
+.filters button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:var(--iv)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,26px);perspective:1200px}
+.card{position:relative;background:#fbf8f1;border:1px solid #e2d7bd;padding:22px 22px 26px;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;will-change:transform}
+.card:hover{box-shadow:0 30px 50px -30px rgba(15,42,28,.45)}
+.card .jar{height:210px;display:grid;place-items:center}
+.card .jar img{height:210px;width:auto;max-width:100%;object-fit:contain;animation:fadein .8s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.card .jar svg{height:100%;width:auto;filter:drop-shadow(0 16px 14px rgba(15,42,28,.25))}
+.card .cat{font-size:13px;color:#8a7440}
+.card h3{font-size:26px;color:var(--g);margin:6px 0 8px}
+.card p{font-size:15px;color:#4b5a4f}
+.card .pk{margin-top:14px;padding-top:12px;border-top:1px solid #e2d7bd;font-size:14px;color:var(--g);display:flex;justify-content:space-between;gap:8px}
+.card.hide{display:none}
+.note{margin-top:26px;font-size:13px;color:#7a7f76}
+/* journey */
+.journey .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,6vw,96px)}
+.journey h2{font-size:clamp(40px,5vw,64px);font-weight:400;position:sticky;top:120px}
+.journey h2+p{color:var(--iv2);margin-top:20px;position:sticky;top:300px}
+.steps{list-style:none;margin:0;padding:0;position:relative}
+.steps::before{content:"";position:absolute;left:31px;top:20px;bottom:20px;width:1px;background:linear-gradient(var(--gold),rgba(200,164,90,.1))}
+.steps li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:28px;padding:22px 0 40px}
+.steps .ic{width:64px;height:64px;border-radius:50%;border:1px solid var(--gold);background:var(--g);display:grid;place-items:center;position:relative}
+.steps .ic svg{width:30px;height:30px;stroke:var(--gold2);fill:none;stroke-width:1.3}
+.steps h3{font-size:32px;color:var(--iv);margin:12px 0 8px}
+.steps p{color:var(--iv2);max-width:52ch}
+.journey{background:rgba(15,42,28,.72)}
+/* quote */
+.quote{text-align:center;background:linear-gradient(rgba(15,42,28,.3),rgba(15,42,28,.3))}
+.quote blockquote{margin:0 auto;max-width:900px;font:italic 400 clamp(30px,4vw,52px)/1.2 "Cormorant Garamond",serif;color:var(--iv)}
+.quote cite{display:block;margin-top:24px;font:400 15px Jost,sans-serif;color:var(--gold2);font-style:normal}
+.pack{background:linear-gradient(rgba(15,42,28,.55),rgba(10,31,20,.95))}
+.stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+.stage{margin:0;border:1px solid rgba(200,164,90,.45);background:var(--g)}
+.stage .fig{background:radial-gradient(110% 85% at 50% 35%,#fbf7ee 0%,#efe6d2 55%,#ddcfb0 100%)}
+.stage .fig{position:relative;height:clamp(340px,38vw,480px)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage figcaption{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 22px;border-top:1px solid rgba(200,164,90,.25)}
+.stage h3{font-size:26px;color:var(--iv)}
+.stage .sub{font-size:14px;color:var(--iv2)}
+.steps2{display:flex;gap:6px;flex-wrap:wrap}
+.steps2 span{font-size:13px;padding:5px 11px;border:1px solid rgba(200,164,90,.3);color:#a9b2a4;transition:background .4s,color .4s,border-color .4s}
+.steps2 span.on{background:var(--gold);border-color:var(--gold);color:var(--g)}
+.pack .head h2{color:var(--iv)}.pack .head p{color:var(--iv2)}
+/* contact */
+.contact{background:var(--g2);border-top:1px solid rgba(200,164,90,.3)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.contact h2{font-size:clamp(40px,5vw,64px);font-weight:400}
+.contact .lead{color:var(--iv2);margin:20px 0 28px;max-width:44ch}
+form{display:grid;gap:16px;background:rgba(15,42,28,.6);border:1px solid rgba(200,164,90,.35);padding:clamp(22px,3vw,36px)}
+label{font-size:14px;color:var(--gold2);display:grid;gap:6px}
+input,select,textarea{font:16px Jost,sans-serif;color:var(--iv);background:rgba(243,237,224,.06);border:1px solid rgba(243,237,224,.28);padding:12px 14px;min-height:48px;width:100%}
+select option{color:#111}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+#msg{font-size:15px;color:var(--gold2);min-height:1.4em}
+.facts{display:grid;gap:14px;font-size:16px;color:var(--iv2)}
+.facts b{display:block;font:500 13px Jost,sans-serif;color:var(--gold)}
+footer{background:#0a1f14;padding:48px max(5vw,16px) 36px;border-top:1px solid rgba(200,164,90,.25)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;font-size:14px;color:#a9b2a4}
+footer .brand img{width:56px;height:56px}
+@media(max-width:900px){
+.stages{grid-template-columns:minmax(0,1fr)}
+.hero{grid-template-columns:minmax(0,1fr);align-items:end;padding-top:52svh}
+.story .intro,.journey .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+.journey h2,.journey h2+p{position:static}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+nav{display:none}
+header .btn{margin-left:auto;padding:0 16px}
+.pillars{grid-template-columns:minmax(0,1fr)}
+.grid{grid-template-columns:minmax(0,1fr)}
+.row2{grid-template-columns:minmax(0,1fr)}
+.steps li{gap:18px;grid-template-columns:52px minmax(0,1fr)}
+.steps .ic{width:52px;height:52px}.steps::before{left:25px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="veil" aria-hidden="true"><div><img src="logo-sm.webp" alt=""><div class="bar"><i id="vbar"></i></div></div></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header id="top">
+  <a class="brand" href="#home"><img src="logo-sm.webp" alt="Good Roots by MNK logo"><span>Good Roots</span></a>
+  <nav aria-label="Main"><a href="#story">Our story</a><a href="#collection">Collection</a><a href="#journey">Soil to shelf</a><a href="#packing">Packing</a><a href="#contact">Contact</a></nav>
+  <a class="btn" href="#contact">Order now</a>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="copy">
+    <h1>Good Roots<em>by MNK</em></h1>
+    <p>Honest staples from small farms. Grains, cold-pressed oils, spices and natural sweeteners, cleaned by hand and packed the slow way, the way they were always meant to be.</p>
+    <div class="acts"><a class="btn solid" href="#collection">Explore the collection</a><a class="btn" href="#story">Our story</a></div>
+  </div>
+  <span class="scrollcue" aria-hidden="true"></span>
+</section>
+
+<section class="band story" id="story">
+  <div class="wrap intro">
+    <h2>Everything good begins <i>below the soil</i></h2>
+    <div class="txt">
+      <p>Good Roots was born from a simple belief: the food on your table is only as good as the earth it grew in. We work with farmers who still respect the seasons, who let grain ripen in its own time and who press oil without heat or haste.</p>
+      <p>What reaches you is food the way your grandparents knew it. Unpolished, unrefined and full of the character that modern shortcuts strip away.</p>
+      <div class="rule" aria-hidden="true">&#10086;</div>
+      <p style="font:italic 400 24px/1.35 'Cormorant Garamond',serif;color:var(--iv)">Rooted in purity. Chosen with care. Delivered with pride.</p>
+    </div>
+  </div>
+  <div class="wrap pillars">
+    <div><svg viewBox="0 0 40 40"><path d="M20 36V14M20 22c-6 0-10-4-10-10 6 0 10 4 10 10zM20 18c0-6 4-10 10-10 0 6-4 10-10 10zM12 36h16"/></svg><h3>Sourced at the root</h3><p>Bought directly from growing families, so we know every field and every harvest.</p></div>
+    <div><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="13"/><path d="M14 20l4 4 8-9"/></svg><h3>Nothing added</h3><p>No polish, no bleach, no preservatives. Only the ingredient, as nature finished it.</p></div>
+    <div><svg viewBox="0 0 40 40"><path d="M8 16h24l-2 18H10zM14 16a6 6 0 0 1 12 0"/></svg><h3>Packed in small batches</h3><p>Milled, pressed and sealed in small lots so it reaches you fresh, not from a warehouse year.</p></div>
+  </div>
+</section>
+
+<section class="band coll" id="collection">
+  <div class="wrap">
+    <div class="head"><h2>The collection</h2><p>Pantry essentials, each one chosen from a single region and kept as close to the field as possible.</p></div>
+    <div class="filters" role="group" aria-label="Filter the collection" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band journey" id="journey">
+  <div class="wrap">
+    <div><h2>From soil to your shelf</h2><p>Four unhurried steps stand between the field and your kitchen. Each one is done by hand, and each one is done for flavour.</p></div>
+    <ol class="steps">
+      <li><span class="ic"><svg viewBox="0 0 30 30"><path d="M15 26V12M15 16c-4 0-7-3-7-7 4 0 7 3 7 7zM15 14c0-4 3-7 7-7 0 4-3 7-7 7zM5 26h20"/></svg></span><div><h3>Grown with patience</h3><p>Partner farms sow native varieties and let them mature in their own season, building flavour and nutrition the quick way never can.</p></div></li>
+      <li><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 8h18M8 8l2 16h10l2-16M12 12v8M18 12v8"/></svg></span><div><h3>Cleaned by hand</h3><p>Every lot is sieved, winnowed and sorted to remove stones and husk, without polishing away the bran and goodness.</p></div></li>
+      <li><span class="ic"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="9"/><circle cx="15" cy="15" r="3"/><path d="M15 6v3M15 21v3M6 15h3M21 15h3"/></svg></span><div><h3>Stone-milled and cold-pressed</h3><p>Flours turn slowly on stone and oils are pressed in wooden ghanis, keeping heat low so aroma and nutrients stay in.</p></div></li>
+      <li><span class="ic"><svg viewBox="0 0 30 30"><path d="M7 11h16l-1 14H8zM11 11V8a4 4 0 0 1 8 0v3"/></svg></span><div><h3>Sealed for your table</h3><p>Packed in small batches with the harvest date on every label, then sent straight to you.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band pack" id="packing">
+  <div class="wrap">
+    <div class="head"><h2>The packing room</h2><p>Watch a harvest become a pantry. Every pack is filled, sealed and labelled in small batches, never left waiting in a warehouse.</p></div>
+    <div class="stages">
+      <figure class="stage"><div class="fig"><canvas id="stG" aria-label="Animation: millet grains pour from a gold hopper into a green pouch, which is sealed and labelled"></canvas></div>
+        <figcaption><div><h3>Heritage millets</h3><span class="sub">Weighed, poured and sealed</span></div><div class="steps2" id="sgG"><span>Fill</span><span>Seal</span><span>Label</span><span>Ready</span></div></figcaption></figure>
+      <figure class="stage"><div class="fig"><canvas id="stO" aria-label="Animation: golden groundnut oil streams into a glass bottle, which is capped and labelled"></canvas></div>
+        <figcaption><div><h3>Wood-pressed groundnut oil</h3><span class="sub">Pressed, bottled and capped</span></div><div class="steps2" id="sgO"><span>Fill</span><span>Seal</span><span>Label</span><span>Ready</span></div></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band quote">
+  <blockquote>“Good food is not made in a factory. It is grown, gathered and honoured.”<cite>The Good Roots promise</cite></blockquote>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Bring good roots home</h2>
+      <p class="lead">Tell us what your kitchen needs. Call, WhatsApp or email us, and we will reply with availability, pack sizes and delivery to your area.</p>
+      <div class="facts">
+        <div><b>Orders and enquiries</b><a href="tel:+919640777741" style="text-decoration:none;white-space:nowrap">+91 96407 77741</a></div>
+        <div><b>WhatsApp</b><a href="https://wa.me/919640777741" target="_blank" rel="noopener" style="text-decoration:none">Chat with us on WhatsApp</a></div>
+        <div><b>Email</b><a href="mailto:admin.srimithra@gmail.com" style="text-decoration:none;overflow-wrap:anywhere">admin.srimithra@gmail.com</a></div>
+      </div>
+    </div>
+    <form id="f" novalidate>
+      <div class="row2"><label for="nm">Your name<input id="nm" name="nm" autocomplete="name" required></label><label for="ph">Phone<input id="ph" name="ph" type="tel" autocomplete="tel" required></label></div>
+      <label for="it">Interested in<select id="it" name="it"><option>The full pantry</option><option>Grains and millets</option><option>Cold-pressed oils</option><option>Spices</option><option>Pulses</option><option>Sweeteners and dry fruits</option></select></label>
+      <label for="mg">Message<textarea id="mg" name="mg" placeholder="Quantities, city, anything we should know"></textarea></label>
+      <button class="btn solid" type="submit">Send on WhatsApp</button>
+      <p id="msg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#home"><img src="logo-sm.webp" alt=""><span>Good Roots by MNK</span></a>
+    <span>Pure groceries, grown with care.</span>
+    <span>© <span id="yr"></span> Good Roots by MNK</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const P=[
+ {c:'Grains',n:'Stone-ground wheat atta',d:'Whole sharbati wheat, milled slowly on stone for soft, fragrant rotis.',p:'1 kg · 5 kg',col:'#c9a46a',pk:'pouch',t:'Wheat Atta',s:'Stone-ground · 1 kg',pal:['#e8d6ae','#dcc597','#f1e4c4','#cdb27e'],lid:'#c8a45a'},
+ {c:'Grains',n:'Heritage millet trio',d:'Foxtail, kodo and little millet, unpolished and gently cleaned.',p:'500 g each',col:'#d7c08a',pk:'pouch',t:'Heritage Millets',s:'Unpolished · 500 g',pal:['#e6c77f','#b88f45','#d9b66a','#f0d99a'],lid:'#c8a45a'},
+ {c:'Oils',n:'Wood-pressed groundnut oil',d:'Pressed in a wooden ghani at low heat. Nutty, golden and unrefined.',p:'1 L · 5 L',col:'#d9a92e',pk:'bottle',t:'Groundnut Oil',s:'Wood-pressed · 1 L',oil:'#d4920e',lid:'#2c5b35'},
+ {c:'Oils',n:'Cold-pressed sesame oil',d:'Sun-dried sesame, pressed slow for deep aroma and clean taste.',p:'500 ml · 1 L',col:'#a86f2a',pk:'bottle',t:'Sesame Oil',s:'Cold-pressed · 500 ml',oil:'#9a5410',lid:'#2c5b35'},
+ {c:'Spices',n:'Lakadong turmeric',d:'Single-origin turmeric with deep colour, sun-dried and freshly ground.',p:'200 g',col:'#e0a21c',pk:'jar',t:'Lakadong Turmeric',s:'Single origin · 200 g',pal:['#e09a12','#d1850c','#f0b42a','#c4760a'],lid:'#7a2e1e'},
+ {c:'Spices',n:'Whole spice reserve',d:'Cardamom, clove and cinnamon, hand-sorted for full, bright aroma.',p:'100 g each',col:'#7d4a2a',pk:'jar',t:'Whole Spices',s:'Hand-sorted · 100 g',pal:['#6b3a1e','#8a5a2b','#4a2a14','#9c7a3c','#5f6e2c'],lid:'#7a2e1e'},
+ {c:'Pulses',n:'Unpolished toor dal',d:'Split pigeon peas left unpolished so they cook creamy and full of flavour.',p:'1 kg',col:'#e2b54a',pk:'jarL',t:'Toor Dal',s:'Unpolished · 1 kg',pal:['#e8b740','#d9a42c','#f2c95a','#c99322'],lid:'#2c5b35'},
+ {c:'Sweeteners',n:'Wild forest honey',d:'Raw honey gathered from forest hives, never heated or blended.',p:'250 g · 500 g',col:'#c77a1a',pk:'jarL',t:'Forest Honey',s:'Raw · 500 g',liq:'#c27612',lid:'#c8a45a'}
+];
+const cats=['All',...new Set(P.map(p=>p.c))];
+const fEl=document.getElementById('filters'),gEl=document.getElementById('grid');
+const jar=(p,i)=>`<svg viewBox="0 0 120 170" aria-hidden="true"><defs><linearGradient id="gl${i}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".2" stop-color="#fff" stop-opacity=".45"/><stop offset=".32" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>
+<ellipse cx="60" cy="164" rx="44" ry="5" fill="#0f2a1c" opacity=".14"/>
+<rect x="18" y="40" width="84" height="122" rx="16" fill="${p.col}"/>
+<rect x="18" y="40" width="84" height="122" rx="16" fill="url(#gl${i})"/>
+<rect x="26" y="14" width="68" height="28" rx="5" fill="${p.lid}"/>
+<rect x="26" y="14" width="68" height="28" rx="5" fill="url(#gl${i})"/>
+<rect x="26" y="20" width="68" height="2" fill="#000" opacity=".15"/><rect x="26" y="34" width="68" height="2" fill="#000" opacity=".15"/>
+<rect x="24" y="72" width="72" height="62" rx="3" fill="#f6f0e2"/><rect x="27" y="75" width="66" height="56" fill="none" stroke="#c8a45a" stroke-width="1"/>
+<circle cx="60" cy="94" r="12" fill="none" stroke="#1f4d2b" stroke-width="1.2"/>
+<path d="M60 102v-12M60 95c-3 0-5-2-5-5 3 0 5 2 5 5zM60 93c0-3 2-5 5-5 0 3-2 5-5 5z" fill="#4f8a32" stroke="#1f4d2b" stroke-width=".6"/>
+<path d="M51 98h18c0 4-4 6-9 6s-9-2-9-6z" fill="#1f4d2b"/>
+<rect x="36" y="114" width="48" height="2.5" fill="#1f4d2b"/><rect x="42" y="120" width="36" height="2" fill="#c8a45a"/></svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+fEl.innerHTML=cats.map((c,i)=>`<button type="button" aria-pressed="${i==0}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+gEl.innerHTML=P.map((p,i)=>`<article class="card" data-c="${esc(p.c)}"><div class="jar" data-i="${i}">${jar(p,i)}</div><span class="cat">${esc(p.c)}</span><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><div class="pk"><span>Packs</span><span style="white-space:nowrap">${esc(p.p)}</span></div></article>`).join('');
+fEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));gEl.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',b.dataset.c!=='All'&&c.dataset.c!==b.dataset.c))});
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!RM&&matchMedia('(hover:hover)').matches){gEl.querySelectorAll('.card').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*14}deg) rotateX(${-y*12}deg) translateZ(10px)`});c.addEventListener('pointerleave',()=>{c.style.transform=''})})}
+document.getElementById('yr').textContent=new Date().getFullYear();
+const hdr=document.getElementById('top');
+const onS=()=>hdr.classList.toggle('solid',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const m=document.getElementById('msg'),nm=document.getElementById('nm').value.trim(),ph=document.getElementById('ph').value.trim();
+ if(!nm||!ph){m.textContent='Please add your name and phone number.';return}
+ const it=document.getElementById('it').value,mg=document.getElementById('mg').value.trim();
+ const txt=`Hello Good Roots, I am ${nm} (${ph}). I am interested in: ${it}.`+(mg?` ${mg}`:'');
+ const url='https://wa.me/919640777741?text='+encodeURIComponent(txt);
+ m.innerHTML='';m.append('Thank you, '+nm+'. ');const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent='Open WhatsApp to send your enquiry';m.append(a);m.append(', or call +91 96407 77741.');
+ const w=window.open(url,'_blank','noopener');});
+const veil=document.getElementById('veil'),vbar=document.getElementById('vbar');
+const lift=()=>{vbar.style.width='100%';setTimeout(()=>veil.classList.add('off'),350)};
+setTimeout(lift,4000);
+
+window.grLift=lift;window.GR_P=P;
+}
+</script>
+<script src="scene.js"></script>
+</body>
+</html>
